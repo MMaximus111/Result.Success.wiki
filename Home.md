@@ -1,0 +1,1 @@
+Result is a simple .NET library that helps to unify all action results. Cross-platform, supporting `netstandard2.1`.
