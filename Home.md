@@ -19,7 +19,7 @@ Also error can contain `MessageParams` - dictionary of objects which will provid
 
 `IsSuccess` property - the main indicator of result. Use it to determine result success or not.
 
-## Note
+## Notes
 
 * Success result optional can contain `Data` (if it generic type) and list of warnings.
 * Success result always have null `Error` object.
