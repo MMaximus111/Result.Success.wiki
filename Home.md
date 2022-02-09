@@ -1,5 +1,7 @@
 Result.Success is a simple .NET library that helps to unify all action results. Cross-platform, supporting `netstandard2.1`.
 
+Result.Success is a simple implementation of the result pattern. You can wrap your API response, method, whatever you want in it. Unification of the result allows you to always clearly distinguish between the success of an operation and an error, and also return an object with data in case of success.
+
 ## Setup
 
 Install the package via NuGet first:
@@ -7,19 +9,23 @@ Install the package via NuGet first:
 
 Result.Success has no dependencies. 
 
-Result.Success is a simple implementation of the result pattern. You can wrap your API response, method, whatever you want in it. Unification of the result allows you to always clearly distinguish between the success of an operation and an error, and also return an object with data in case of success.
-
 ## Basics
 
 `Result` is a simple class, that can contain `Error` object or success `Data`. If `Error` object is null, the result is success.
  Success `Data` is optional and can be null even if result is success.
 
-`IsSuccess` - the main indicator of result. Use it to determine result success or not.
+`Error` is a simple error wrapper class. It can contain error message and a collection of detail error. 
+Also error can contain `MessageParams` - dictionary of objects which will provide an extended opportunity to detail the error.
+
+`IsSuccess` property - the main indicator of result. Use it to determine result success or not.
+
+## Note
 
 * Success result optional can contain `Data` (if it generic type) and list of warnings.
 * Success result always have null `Error` object.
 * Error result always contain not null `Error` object.
-* Every `Error` object can contain detailed errors inside, it can helps you to detalize your error.
+* Every `Error` object can contain detail errors collection inside, it can helps you to detalize your error.
+* All objects in library has data annotation attributes, it cat helps you with protobuf serialization.
 
 ## Samples
 
