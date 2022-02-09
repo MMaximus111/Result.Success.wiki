@@ -1,6 +1,6 @@
-Result.Success is a simple .NET library that helps to unify all action results. Cross-platform, supporting `netstandard2.1`.
+Result.Success✔️ is a simple .NET library that helps to unify all action results. Cross-platform, supporting `netstandard2.1`.
 
-Result.Success is a simple implementation of the result pattern. You can wrap your API response, method, whatever you want in it. Unification of the result allows you to always clearly distinguish between the success of an operation and an error, and also return an object with data in case of success.
+Simple implementation of the result pattern. You can wrap your API response, method, whatever you want in it. Unification of the result allows you to always clearly distinguish between the success of an operation and an error, and also return an object with data in case of success.
 
 ## Setup
 
