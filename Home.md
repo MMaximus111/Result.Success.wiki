@@ -11,14 +11,17 @@ Result.Success has no dependencies.
 
 ## Basics
 
-`Result` is a simple class, that can contain `Error` object or success `Data`. If `Error` object is null, the result is success.
+`Result` is a simple class, that can contain Error object or success Data. If Error object is null, the result is success.
 
- Success `Data` is optional and can be null even if result is success.
+`Result<T>` is inheritor from Result, use this class when you want to return data in case of success.
 
 `Error` is a simple error wrapper class. It can contain error message and a collection of detail error. 
-Also error can contain `MessageParams` - dictionary of objects which will provide an extended opportunity to detail the error.
+
+`Data` property is optional and can be null even if result is success.
 
 `IsSuccess` property - the main indicator of result. Use it to determine result success or not.
+
+`Warnings` - optional collection of warning messages. You can return warnings only with success result.
 
 ## Notes
 
@@ -26,7 +29,8 @@ Also error can contain `MessageParams` - dictionary of objects which will provid
 * Success result always have null `Error` object.
 * Error result always contain not null `Error` object.
 * Every `Error` object can contain detail errors collection inside, it can helps you to detalize your error.
-* ErrorId property is optional. Use it when you want to determine the error. 
+* `ErrorId` property is optional. Use it when you want to determine the error. 
+* `Error` can contain `MessageParams` - dictionary of objects which will provide an extended opportunity to detail the error.
 * All objects in library has data annotation attributes, it can helps you with protobuf serialization.
 
 ## Samples
@@ -72,3 +76,4 @@ public Result<User> CreateUser(string name)
     return result;
 }
 ```
+***
