@@ -14,10 +14,12 @@ Result.Success is a simple implementation of the result pattern. You can wrap yo
 `Result` is a simple class, that can contain `Error` object or success data. If `Error` object is null, the result is success.
  Success data is optional and can be null even if result is success.
 
+`IsSuccess` - the main indicator of result. Use it to determine result success or not.
+
 * Success result optional can contain `Data` (if it generic type) and list of warnings.
 * Success result always have null `Error` object.
 * Error result always contain not null `Error` object.
-* Every `Error` object can contain detailed errors inside, it can helps you yo detalize your error.
+* Every `Error` object can contain detailed errors inside, it can helps you to detalize your error.
 
 ## Samples
 
