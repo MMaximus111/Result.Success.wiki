@@ -7,11 +7,14 @@ Install the package via NuGet first:
 
 Result.Success has no dependencies. 
 
-Result.success is a simple implementation of the result pattern, you can wrap your API response, method, whatever you want in it. Unification of the result allows you to always clearly distinguish between the success of an operation and an error, and also return an object with data in case of success.
+Result.Success is a simple implementation of the result pattern. You can wrap your API response, method, whatever you want in it. Unification of the result allows you to always clearly distinguish between the success of an operation and an error, and also return an object with data in case of success.
 
 ## Basics
 
 `Result` is a simple class, that can contain `Error` object or success data. If `Error` object is null, the result is success.
+ Success data is optional and can be null even if result is success.
+
+## Samples
 
 ```csharp
 public static void Main(string[] args)
@@ -22,5 +25,17 @@ public static void Main(string[] args)
     {
         Console.WriteLine("My result is success");
     }
+}
+```
+
+```csharp
+public Result<Order> CreateOrder(int productId)
+{
+    if(productId < 0)
+    {
+        return Result<Order>.Error("Failed to create order", "Product identified shouldn't be less than zero");
+    }
+
+    return Result<Order>.Success(new Order(productId));
 }
 ```
