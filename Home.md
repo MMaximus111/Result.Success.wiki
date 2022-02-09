@@ -39,3 +39,21 @@ public Result<Order> CreateOrder(int productId)
     return Result<Order>.Success(new Order(productId));
 }
 ```
+
+```csharp
+public Result<User> CreateUser(string name)
+{
+    if(name is null)
+    {
+        return Result<User>.Error("Failed to create user", "User name shouldn't be null");
+    }
+    
+    User user = userService.Create(name);
+
+    Result<User> result = Result<User>.Success(user);
+
+    result.AddWarnings("User created, but not activated");
+
+    return result;
+}
+```
