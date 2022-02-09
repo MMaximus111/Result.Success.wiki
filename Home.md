@@ -25,7 +25,7 @@ Also error can contain `MessageParams` - dictionary of objects which will provid
 * Success result always have null `Error` object.
 * Error result always contain not null `Error` object.
 * Every `Error` object can contain detail errors collection inside, it can helps you to detalize your error.
-* All objects in library has data annotation attributes, it cat helps you with protobuf serialization.
+* All objects in library has data annotation attributes, it can helps you with protobuf serialization.
 
 ## Samples
 
