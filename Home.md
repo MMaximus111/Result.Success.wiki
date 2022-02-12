@@ -23,6 +23,8 @@ Result.Success has no dependencies.
 
 `Warnings` - optional collection of warning messages. You can return warnings only with success result.
 
+`ToActionResult()` method - converts your result to IActionResult.
+
 ## Notes
 
 * Success result optional can contain `Data` (if it generic type) and list of warnings.
@@ -76,4 +78,16 @@ public Result<User> CreateUser(string name)
     return result;
 }
 ```
+
+```csharp
+[HttpPost]
+[Produces(typeof(Result<OrderDto>))]
+public async Task<IActionResult> CreateOrderAsync([FromBody] OrderCreateDto dto)
+{
+    Result<OrderDto> result = await OrderService.CreateOrderAsync(dto);
+            
+    return result.ToActionResult((int)HttpStatusCode.Created);
+}
+```
+
 ***
