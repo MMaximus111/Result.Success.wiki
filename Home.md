@@ -19,7 +19,7 @@ Result.Success has no dependencies.
 
 `Data` property is optional and can be null even if result is success.
 
-`IsSuccess` property - the main indicator of result. Use it to determine result success or not.
+`IsSuccess` property - the main indicator of result. Use it to determine if the result is successfull or not.
 
 `Warnings` - optional collection of warning messages. You can return warnings only with success result.
 
