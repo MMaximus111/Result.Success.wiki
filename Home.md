@@ -1,6 +1,6 @@
 Result.Success✔️ is a simple .NET library that helps to unify all action results. Cross-platform, supporting `netstandard2.1`.
 
-Simple implementation of the result pattern. You can wrap your API response, method, whatever you want in it. Unification of the result allows you to always clearly distinguish between the success of an operation and an error, and also return an object with data in case of success.
+Simple implementation of the result pattern. You can wrap your API response, method, whatever you want in it. Unification of the result always allows you to distinguish clearly between the success of an operation and an error, and also return an object with data in case of success.
 
 ## Setup
 
@@ -27,13 +27,13 @@ Result.Success has no dependencies.
 
 ## Notes
 
-* Success result optional can contain `Data` (if it generic type) and list of warnings.
-* Success result always have null `Error` object.
+* Successfull result can optionally contain `Data` (if it generic type) and list of warnings.
+* Successfull result always have null `Error` object.
 * Error result always contain not null `Error` object.
-* Every `Error` object can contain detail errors collection inside, it can helps you to detalize your error.
+* Every `Error` object can contain detail errors collection inside, it can help you to detalize your error.
 * `ErrorId` property is optional. Use it when you want to determine the error. 
 * `Error` can contain `MessageParams` - dictionary of objects which will provide an extended opportunity to detail the error.
-* All objects in library has data annotation attributes, it can helps you with protobuf serialization.
+* All objects in library has data annotation attributes, it can help you with protobuf serialization.
 
 ## Samples
 
